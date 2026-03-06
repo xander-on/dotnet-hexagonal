@@ -1,0 +1,36 @@
+using Domain.Items.Entities;
+using Domain.Items.Interfaces;
+using Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Items;
+
+public class ItemRepository : IItemRepository
+{
+
+    private readonly ItemsDbContext _dbContext;
+    
+    public ItemRepository(ItemsDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
+
+    public async Task AddAsync(Item item)
+    {
+        var model = new Models.ItemModel
+        {
+            Title = item.Title,
+            IsCompleted = item.IsCompleted,
+            CreatedDate = DateTime.UtcNow
+        };
+
+        _dbContext.ItemsModel.Add(model);
+        await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task<IEnumerable<Item>> GetAllAsync()
+        => await _dbContext.ItemsModel
+            .Select(e => new Item(e.Id, e.Title, e.IsCompleted))
+            .ToListAsync();
+}
