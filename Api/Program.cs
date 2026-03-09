@@ -1,13 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Infrastructure.Persistence;
-using Infrastructure.Items;
 using Application.Items.Services;
-using Domain.Items;
-using Domain.Interfaces;
-using Domain.Notes;
-using Infrastructure.Notes;
-using Application.Interfaces;
-using Application.Notes;
+using Application.Services.IServices;
+using Application.Services;
+using Application.Dtos;
+using Infrastructure.Repositories;
+using Domain.IRepositories;
+using Domain.Entities;
 
 
 var builder = WebApplication.CreateBuilder(args);

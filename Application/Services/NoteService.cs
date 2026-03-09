@@ -1,9 +1,9 @@
 
-using Application.Interfaces;
-using Domain.Interfaces;
-using Domain.Notes;
+using Application.Services.IServices;
+using Domain.Entities;
+using Domain.IRepositories;
 
-namespace Application.Notes;
+namespace Application.Services;
 
 public class NoteService : ICommonService<Note>
 {

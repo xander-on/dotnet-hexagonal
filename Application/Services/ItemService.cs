@@ -1,6 +1,8 @@
-using Domain.Items;
+using Application.Items.Services;
+using Domain.Entities;
+using Domain.IRepositories;
 
-namespace Application.Items.Services;
+namespace Application.Services;
 
 public class ItemService:IItemService
 {

@@ -1,6 +1,6 @@
 
 
-namespace Domain.Interfaces;
+namespace Domain.IRepositories;
 
 public interface IAddRepository<TModel>
 {

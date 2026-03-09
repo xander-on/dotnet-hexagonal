@@ -1,4 +1,4 @@
-namespace Application.Notes;
+namespace Application.Dtos;
 
 public class NoteDto
 {

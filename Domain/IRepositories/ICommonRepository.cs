@@ -1,5 +1,5 @@
 
-namespace Domain.Interfaces;
+namespace Domain.IRepositories;
 
 public interface ICommonRepository<TEntity>
 {

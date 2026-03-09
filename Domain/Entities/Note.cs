@@ -1,4 +1,4 @@
-namespace Domain.Notes;
+namespace Domain.Entities;
 
 public class Note
 {

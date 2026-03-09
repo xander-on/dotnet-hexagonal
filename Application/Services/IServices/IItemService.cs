@@ -1,5 +1,5 @@
 using Application.Interfaces;
-using Domain.Items;
+using Domain.Entities;
 
 namespace Application.Items.Services;
 

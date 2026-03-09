@@ -1,7 +1,8 @@
-using Application.Interfaces;
-using Domain.Interfaces;
+using Application.Dtos;
+using Application.Services.IServices;
+using Domain.IRepositories;
 
-namespace Application.Notes;
+namespace Application.Services;
 
 public class NoteDtoService : ICommonService<NoteDto>
 {

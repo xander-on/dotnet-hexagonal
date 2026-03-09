@@ -1,12 +1,13 @@
 
 
 
-using Domain.Interfaces;
-using Domain.Notes;
+using Domain.Entities;
+using Domain.IRepositories;
+using Infrastructure.Models;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Notes;
+namespace Infrastructure.Repositories;
 
 public class NoteRepository : ICommonRepository<Note>
 {

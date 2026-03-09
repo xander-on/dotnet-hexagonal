@@ -1,8 +1,8 @@
 
 
-using Application.Notes;
-using Application.Interfaces;
-using Domain.Notes;
+using Application.Dtos;
+using Application.Services.IServices;
+using Domain.Entities;
 
 public static class NotesEndpoints
 {

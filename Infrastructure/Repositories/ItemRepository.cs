@@ -1,8 +1,11 @@
-using Domain.Items;
+using Domain.Entities;
+using Domain.IRepositories;
+using Infrastructure.Models;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Items;
+
+namespace Infrastructure.Repositories;
 
 public class ItemRepository : IItemRepository
 {

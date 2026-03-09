@@ -1,8 +1,9 @@
 
 
-using Domain.Interfaces;
 
-namespace Domain.Items;
+using Domain.Entities;
+
+namespace Domain.IRepositories;
 
 
 public interface IItemRepository: ICommonRepository<Item>

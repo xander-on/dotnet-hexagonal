@@ -1,7 +1,7 @@
 
 
 
-namespace Application.Interfaces;
+namespace Application.Services.IServices;
 
 public interface IAddService<TDto, TModel>
 {

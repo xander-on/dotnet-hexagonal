@@ -1,7 +1,7 @@
 
 
-using Infrastructure.Items;
-using Infrastructure.Notes;
+
+using Infrastructure.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence;

@@ -1,7 +1,6 @@
 
-using Infrastructure.Notes;
 
-namespace Infrastructure.Items;
+namespace Infrastructure.Models;
 
 public class ItemModel
 {

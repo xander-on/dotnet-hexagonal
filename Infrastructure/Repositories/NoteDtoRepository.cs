@@ -1,11 +1,12 @@
 
 
-using Application.Notes;
-using Domain.Interfaces;
+using Application.Dtos;
+using Domain.IRepositories;
+using Infrastructure.Models;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Notes;
+namespace Infrastructure.Repositories;
 
 public class NoteDtoRepository : ICommonRepository<NoteDto>
 {
