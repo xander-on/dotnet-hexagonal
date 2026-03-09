@@ -1,6 +1,6 @@
 
 
-using Application.Dtos;
+using Application.Notes;
 using Domain.Interfaces;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

@@ -8,7 +8,6 @@ using Domain.Notes;
 using Infrastructure.Notes;
 using Application.Interfaces;
 using Application.Notes;
-using Application.Dtos;
 
 
 var builder = WebApplication.CreateBuilder(args);

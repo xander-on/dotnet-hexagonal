@@ -1,6 +1,6 @@
 
 
-using Application.Dtos;
+using Application.Notes;
 using Application.Interfaces;
 using Domain.Notes;
 
