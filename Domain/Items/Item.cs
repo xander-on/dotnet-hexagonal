@@ -1,4 +1,4 @@
-namespace Domain.Items.Entities;
+namespace Domain.Items;
     // public class Item
     // {
     //     public int Id { get; set; }

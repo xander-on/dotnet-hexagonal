@@ -1,10 +1,10 @@
-using Domain.Items.Entities;
+using Application.Interfaces;
+using Domain.Items;
 
 namespace Application.Items.Services;
 
 public interface IItemService
 {
-    Task<IEnumerable<Item>> GetAllItemsAsync();
-
+    Task<IEnumerable<Item>> GetAllAsync();
     Task AddAsync(string title);
 }

@@ -15,7 +15,7 @@ public class ItemsController : ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetItems()
-        => Ok(await _itemService.GetAllItemsAsync());
+        => Ok(await _itemService.GetAllAsync());
         
 
     [HttpPost]

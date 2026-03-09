@@ -1,5 +1,4 @@
-using Domain.Items.Entities;
-using Domain.Items.Interfaces;
+using Domain.Items;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,9 +7,9 @@ namespace Infrastructure.Items;
 public class ItemRepository : IItemRepository
 {
 
-    private readonly ItemsDbContext _dbContext;
+    private readonly AppDbContext _dbContext;
     
-    public ItemRepository(ItemsDbContext dbContext)
+    public ItemRepository(AppDbContext dbContext)
     {
         _dbContext = dbContext;
     }
@@ -18,7 +17,7 @@ public class ItemRepository : IItemRepository
 
     public async Task AddAsync(Item item)
     {
-        var model = new Models.ItemModel
+        var model = new ItemModel
         {
             Title = item.Title,
             IsCompleted = item.IsCompleted,

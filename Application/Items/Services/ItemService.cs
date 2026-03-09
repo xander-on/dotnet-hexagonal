@@ -1,5 +1,4 @@
-using Domain.Items.Entities;
-using Domain.Items.Interfaces;
+using Domain.Items;
 
 namespace Application.Items.Services;
 
@@ -13,7 +12,7 @@ public class ItemService:IItemService
     }
 
 
-    public async Task<IEnumerable<Item>> GetAllItemsAsync()
+    public async Task<IEnumerable<Item>> GetAllAsync()
         => await _repository.GetAllAsync();
 
 

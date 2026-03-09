@@ -6,7 +6,7 @@ public static class ItemsEndpoints
     {
         app.MapGet("/api/items", async (IItemService service) =>
         {
-            var items = await service.GetAllItemsAsync();
+            var items = await service.GetAllAsync();
             return Results.Ok(items);
         }).WithTags("Items");
 
