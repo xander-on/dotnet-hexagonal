@@ -3,6 +3,8 @@
 using Application.Dtos;
 using Application.Services.IServices;
 using Domain.Entities;
+using Infrastructure.ExtraData;
+using Infrastructure.Models;
 
 public static class NotesEndpoints
 {
@@ -30,6 +32,20 @@ public static class NotesEndpoints
         app.MapPost("/api/notesdto", async (NoteDto note, ICommonService<NoteDto> service) =>
         {
             await service.AddAsync(note);
+            return Results.Created();
+        }).WithTags("Notes");
+
+
+        app.MapPost("/api/notesmapper", async (NoteDto note, IAddService<NoteDto, NoteModel> service) =>
+        {
+            await service.AddAsync(note);
+            return Results.Created();
+        }).WithTags("Notes");
+
+
+        app.MapPost("/api/notesfactory", async (NoteDto noteDto, IAddService<NoteDto, NoteExtraData> service) =>
+        {
+            await service.AddAsync(noteDto);
             return Results.Created();
         }).WithTags("Notes");
     }

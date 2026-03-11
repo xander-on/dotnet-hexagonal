@@ -1,4 +1,3 @@
-using Application.Interfaces;
 using Domain.Entities;
 
 namespace Application.Items.Services;

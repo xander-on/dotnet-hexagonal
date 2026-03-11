@@ -7,6 +7,12 @@ using Application.Dtos;
 using Infrastructure.Repositories;
 using Domain.IRepositories;
 using Domain.Entities;
+using Infrastructure.Models;
+using Application.Mappers.IMappers;
+using Application.Mappers;
+using Infrastructure.Mappers;
+using Infrastructure.ExtraData;
+using Infrastructure.Factories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,9 +29,50 @@ builder.Services.AddScoped<IItemService, ItemService>();
 builder.Services.AddScoped<ICommonRepository<Note>, NoteRepository>();
 builder.Services.AddScoped<ICommonService<Note>, NoteService>();
 
-
+//Dto en application
 builder.Services.AddScoped<ICommonRepository<NoteDto>, NoteDtoRepository>();
 builder.Services.AddScoped<ICommonService<NoteDto>, NoteDtoService>();
+
+//Mapper en application
+builder.Services.AddScoped<
+    IAddRepository<NoteModel>, 
+    NoteMapperRepository
+>();
+
+builder.Services.AddScoped<
+    IMapper<NoteDto, Note>, 
+    NoteEntityMapper
+>();
+
+builder.Services.AddScoped<
+    IMapper<NoteDto, NoteModel>, 
+    NoteModelMapper
+>();
+
+builder.Services.AddScoped<
+    IAddService<NoteDto, NoteModel>, 
+    NoteMapperService<NoteDto, NoteModel>
+>();
+
+
+//fabrica 
+builder.Services.AddScoped<
+    IRepositoryFactory<IAddRepository<Note>, NoteExtraData>, 
+    NoteRepositoryFactory
+>();
+
+builder.Services.AddScoped<
+    IMapper<NoteDto, NoteExtraData>,
+    NoteExtraDataMapper 
+>();
+
+
+builder.Services.AddScoped<
+    IAddService<NoteDto, NoteExtraData>,
+    NoteWithFactoryService<NoteDto, NoteExtraData>
+>();
+
+
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

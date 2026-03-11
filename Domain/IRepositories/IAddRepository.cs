@@ -4,5 +4,5 @@ namespace Domain.IRepositories;
 
 public interface IAddRepository<TModel>
 {
-    Task Add(TModel model);
+    Task AddAsync(TModel model);
 }
