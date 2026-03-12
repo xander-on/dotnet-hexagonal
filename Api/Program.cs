@@ -13,6 +13,7 @@ using Application.Mappers;
 using Infrastructure.Mappers;
 using Infrastructure.ExtraData;
 using Infrastructure.Factories;
+using Application;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -71,6 +72,12 @@ builder.Services.AddScoped<
     IAddService<NoteDto, NoteExtraData>,
     NoteWithFactoryService<NoteDto, NoteExtraData>
 >();
+
+
+//completar
+builder.Services.AddScoped<ICompleteService, CompleteItemService>();
+builder.Services.AddScoped<ICompleteRepository, ItemRepository>();
+builder.Services.AddScoped<IGetRepository<Item>, ItemRepository>();
 
 
 

@@ -1,4 +1,5 @@
 using Application.Items.Services;
+using Application.Services.IServices;
 
 public static class ItemsEndpoints
 {
@@ -14,6 +15,23 @@ public static class ItemsEndpoints
         {
             await service.AddAsync(title);
             return Results.Created();
+        }).WithTags("Items");
+
+        app.MapPut("/api/items/{id}", async (ICompleteService service, int id) =>
+        {
+            try
+            {
+                await service.Complete(id);
+                return Results.NoContent();
+            }
+            catch (InvalidOperationException ex)
+            {   
+                return Results.NotFound(ex.Message);
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
         }).WithTags("Items");
     }
 }

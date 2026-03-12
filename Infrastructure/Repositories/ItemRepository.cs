@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class ItemRepository : IItemRepository
+public class ItemRepository : IItemRepository, ICompleteRepository, IGetRepository<Item>
 {
 
     private readonly AppDbContext _dbContext;
@@ -31,8 +31,29 @@ public class ItemRepository : IItemRepository
         await _dbContext.SaveChangesAsync();
     }
 
+    
     public async Task<IEnumerable<Item>> GetAllAsync()
         => await _dbContext.ItemsModel
             .Select(e => new Item(e.Id, e.Title, e.IsCompleted))
             .ToListAsync();
+
+
+    public async Task<Item?> GetByIdAsync(int id)
+    {
+        var model = await _dbContext.ItemsModel.FindAsync(id);
+        return model == null 
+            ? null 
+            : new Item(model.Id, model.Title, model.IsCompleted);
+    }
+
+
+    public async Task Complete(int id)
+    {
+        var model = await _dbContext.ItemsModel.FindAsync(id) 
+            ?? throw new InvalidOperationException("Item not found");
+
+        model.IsCompleted = true;
+        await _dbContext.SaveChangesAsync();
+    }
+
 }
